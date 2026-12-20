@@ -1,1 +1,5 @@
-
+prompt,model,outputs,figures,verified,fully_grounded_outputs,avg_seconds,figures_verified_pct,fully_grounded_pct
+baseline,openai/gpt-oss-120b,10,107,90,3,2.0940000000000003,84.1,30.0
+baseline,openai/gpt-oss-20b,10,78,67,3,1.367,85.9,30.0
+grounded,openai/gpt-oss-120b,10,103,102,9,2.183,99.0,90.0
+grounded,openai/gpt-oss-20b,10,93,92,9,3.14,98.9,90.0

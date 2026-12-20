@@ -1,0 +1,625 @@
+{
+ "facts": {
+  "dataset": {
+   "customers": 3900,
+   "personas": 4,
+   "revenue_in_dataset_usd": 233081,
+   "avg_order_value_usd": 59.76,
+   "avg_rating": 3.75
+  },
+  "revenue_by_category_pct": {
+   "Clothing": 44.7,
+   "Accessories": 31.8,
+   "Footwear": 15.5,
+   "Outerwear": 7.9
+  },
+  "projection": {
+   "projected_annual_revenue_usd": 4070321,
+   "ci95_low_usd": 3925955,
+   "ci95_high_usd": 4215375,
+   "top_customer_group_pct": 20,
+   "top_20pct_customers_share_pct": 56.6
+  },
+  "discounts": {
+   "rate_pct": 43.0,
+   "avg_order_with_usd": 59.28,
+   "avg_order_without_usd": 60.13,
+   "p_value": 0.27
+  },
+  "subscriptions": {
+   "rate_pct": 27.0,
+   "avg_order_with_usd": 59.49,
+   "avg_order_without_usd": 59.87,
+   "p_value": 0.66
+  },
+  "best_sellers_with_low_ratings": {
+   "count_in_top_10": 6,
+   "products": [
+    "Blouse",
+    "Shirt",
+    "Dress",
+    "Pants",
+    "Scarf",
+    "Shorts"
+   ]
+  },
+  "personas": [
+   {
+    "persona": "Rising Regulars",
+    "priority_rank": 1,
+    "customers": 999,
+    "customer_share_pct": 25.6,
+    "avg_order_value_usd": 60.59,
+    "purchases_per_year": 30.1,
+    "previous_purchases_avg": 12.3,
+    "share_of_dataset_revenue_pct": 26.0,
+    "share_of_projected_annual_revenue_pct": 44.7,
+    "annual_value_per_customer_usd": 1819,
+    "discount_rate_pct": 41.1,
+    "subscription_rate_pct": 24.6,
+    "retention_strategy": "Convert to loyalists: subscription onboarding, milestone rewards",
+    "discount_strategy": "Small time-limited welcome offers, phased out"
+   },
+   {
+    "persona": "High-Value Loyalists",
+    "priority_rank": 2,
+    "customers": 936,
+    "customer_share_pct": 24.0,
+    "avg_order_value_usd": 82.1,
+    "purchases_per_year": 17.6,
+    "previous_purchases_avg": 37.9,
+    "share_of_dataset_revenue_pct": 33.0,
+    "share_of_projected_annual_revenue_pct": 33.4,
+    "annual_value_per_customer_usd": 1453,
+    "discount_rate_pct": 43.1,
+    "subscription_rate_pct": 27.8,
+    "retention_strategy": "VIP tier: early access, free express shipping",
+    "discount_strategy": "Reduce blanket discounts; use non-price perks"
+   },
+   {
+    "persona": "Loyal Bargain Shoppers",
+    "priority_rank": 3,
+    "customers": 937,
+    "customer_share_pct": 24.0,
+    "avg_order_value_usd": 37.1,
+    "purchases_per_year": 20.5,
+    "previous_purchases_avg": 36.6,
+    "share_of_dataset_revenue_pct": 14.9,
+    "share_of_projected_annual_revenue_pct": 17.9,
+    "annual_value_per_customer_usd": 780,
+    "discount_rate_pct": 45.5,
+    "subscription_rate_pct": 29.2,
+    "retention_strategy": "Loyalty points and personalised picks",
+    "discount_strategy": "Minimum-spend offers and bundles to grow basket size"
+   },
+   {
+    "persona": "Occasional Shoppers",
+    "priority_rank": 4,
+    "customers": 1028,
+    "customer_share_pct": 26.4,
+    "avg_order_value_usd": 59.28,
+    "purchases_per_year": 2.7,
+    "previous_purchases_avg": 16.3,
+    "share_of_dataset_revenue_pct": 26.1,
+    "share_of_projected_annual_revenue_pct": 4.0,
+    "annual_value_per_customer_usd": 158,
+    "discount_rate_pct": 42.5,
+    "subscription_rate_pct": 26.6,
+    "retention_strategy": "Win-back reminders before peak seasons",
+    "discount_strategy": "Targeted offers that trigger an extra purchase"
+   }
+  ],
+  "ab_test_min_spend_offer": {
+   "persona": "Loyal Bargain Shoppers",
+   "offer": "Spend $60 or more, get free shipping",
+   "spend_threshold_usd": 60,
+   "minimum_detectable_effect_usd": 3,
+   "customers_per_group": 226,
+   "duration_weeks": 3,
+   "break_even_lift_usd": 5,
+   "significance_level_pct": 5,
+   "power_pct": 80
+  }
+ },
+ "records": [
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 1,
+   "seconds": 1.74,
+   "text": "**Executive Summary – Key Insights & Action Plan**\n\n**Top Findings**  \n1. **Revenue Concentration:** The top 20 % of customers generate **56.6 % of revenue**, with the “Rising Regulars” and “High‑Value Loyalists” alone accounting for **78 %** of projected annual sales.  \n2. **Discount Effectiveness:** Overall discounts (43 % rate) do **not lift average order value** (‑0.85 USD, p = 0.27). The only segment where a modest price incentive shows promise is the “Loyal Bargain Shoppers,” whose AB test (free‑shipping @ $60) targets a $3‑$5 lift.  \n3. **Product‑Rating Gap:** Six best‑selling items (Blouse, Shirt, Dress, Pants, Scarf, Shorts) sit in the top‑10 sales list **but have low customer ratings**, indicating a quality‑perception risk that could erode repeat purchases, especially among high‑value loyalists.\n\n**Recommended Actions**  \n1. **Prioritize High‑Value Segments:** Deploy a VIP tier for “High‑Value Loyalists” (early‑access drops, free express shipping, exclusive events) and a conversion pathway for “Rising Regulars” (subscription onboarding + milestone rewards) to lock in the 44.7 % projected revenue share they already deliver.  \n2. **Refine Discount Strategy:** Phase out blanket discounts. Replace them with **non‑price perks** (loyalty points, curated bundles) for “High‑Value Loyalists” and **targeted minimum‑spend offers** (e.g., $60 free‑shipping) for “Loyal Bargain Shoppers,” monitoring the AB test for a ≥$5 lift before scaling.  \n3. **Address Low‑Rating Best‑Sellers:** Launch a rapid quality‑audit and product‑improvement sprint for the six low‑rated top sellers. Pair the fix with a **post‑purchase rating boost campaign** (e‑mail prompts, incentive for review) to improve ratings and protect future repeat‑purchase rates.  \n\nImplementing these moves will safeguard the bulk of revenue, improve margin by reducing ineffective discount spend, and mitigate churn risk from product‑quality concerns.",
+   "figures": 13,
+   "verified": 10,
+   "unverified": [
+    "78 %",
+    "0.85",
+    "10"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 2,
+   "seconds": 2.28,
+   "text": "**Executive Summary – Key Insights & Actions (≈150 words)**  \n\n**Top Findings**  \n1. **Revenue concentration** – The top 20 % of customers generate 56.6 % of revenue, with the “High‑Value Loyalists” (24 % of the base) alone delivering 33 % of current and projected sales.  \n2. **Discount impact** – Discounts are applied to ~43 % of orders but only lift average order value by <$1 (59.28 vs 60.13 USD, p = 0.27). The effect is statistically insignificant, indicating heavy discounting is eroding margin without driving spend.  \n3. **Persona‑driven growth levers** – “Rising Regulars” (25 % of customers) show the highest purchase frequency (30 orders/yr) and strong upside: they already contribute 44.7 % of projected revenue but are still early‑stage shoppers. Conversely, “Occasional Shoppers” (26 % of base) contribute only 4 % of projected revenue despite a similar discount/subscription uptake.\n\n**Recommended Actions**  \n1. **Shift from blanket discounts to value‑based perks** – Replace low‑impact price cuts with tiered non‑price benefits (early‑access drops, free express shipping) for High‑Value Loyalists and Rising Regulars to protect margins.  \n2. **Accelerate the “Rising Regulars” conversion funnel** – Deploy a fast‑track subscription onboarding and milestone‑reward program (e.g., 3‑month loyalty points boost) to move them into the VIP tier, targeting a 10 % lift in their annual spend.  \n3. **Pilot the $60 free‑shipping offer for Loyal Bargain Shoppers** (AB test already scoped). With a modest $5 lift needed to break even, a 3‑week test on 226 customers per arm should quickly confirm ROI; roll out if lift ≥ $5 per order.  \n\nThese steps will tighten margin, deepen high‑value relationships, and unlock incremental revenue from the most promising segments.",
+   "figures": 22,
+   "verified": 19,
+   "unverified": [
+    "150",
+    "$1",
+    "10 %"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 3,
+   "seconds": 2.47,
+   "text": "**Executive Summary – Key Insights & Actions**\n\n**Top Findings (3 × What Matters)**  \n1. **Revenue concentration** – The top 20 % of customers generate 56.6 % of sales, with the “Rising Regulars” (25.6 % of the base) already delivering 44.7 % of projected annual revenue despite a modest average order value.  \n2. **Discount inefficiency** – Discounts are applied to ≈ 43 % of orders but only lift average order value by $0.85 (p = 0.27). The “High‑Value Loyalists” and “Loyal Bargain Shoppers” receive the highest discount rates (≈ 43‑45 %) yet contribute relatively less incremental spend.  \n3. **Subscription upside** – 27 % of shoppers are subscribed, but the lift in order value is negligible (p = 0.66). The “High‑Value Loyalists” (27.8 % subscription) are the only segment where a subscription could be leveraged for non‑price perks rather than discount‑driven value.\n\n**Recommended Actions (3 × What We Should Do)**  \n1. **Prioritise high‑frequency “Rising Regulars”** – Deploy a fast‑track loyalty tier (early‑access drops, free‑express shipping) and replace welcome discounts with milestone rewards to boost their share of projected revenue from 44.7 % to >50 %.  \n2. **Re‑engineer discount programs** – Shift from blanket price cuts to spend‑threshold offers (e.g., $60+ free shipping) and bundled bundles for “Loyal Bargain Shoppers” (AB‑test already scoped). Targeted minimum‑spend incentives are expected to raise AOV by ≥ $3 while preserving margin.  \n3. **Transform subscriptions into a VIP experience** – For “High‑Value Loyalists,” convert the 27.8 % subscription base into a tiered VIP club offering exclusive products, priority support, and experiential perks. Measure impact on repeat purchase frequency and churn, aiming for a 10 % lift in annual value per customer.  \n\nImplementing these three levers will tighten revenue concentration, improve discount ROI, and unlock the full potential of the subscription channel.",
+   "figures": 20,
+   "verified": 17,
+   "unverified": [
+    "$0.85",
+    "50 %",
+    "10 %"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 4,
+   "seconds": 1.89,
+   "text": "**Executive Summary – Key Insights & Action Plan**\n\n**Top Findings**  \n1. **Revenue Concentration:** The top 20 % of customers generate 56.6 % of revenue, with the “Rising Regulars” (25.6 % of the base) already delivering 44.7 % of projected annual sales despite modest loyalty.  \n2. **Discount Impact:** Discounts are applied to 43 % of orders but only lift average order value by $0.85 (‑1.4 %). The p‑value (0.27) shows the effect is not statistically significant, indicating discount spend is not driving higher spend.  \n3. **Subscription Opportunity:** 27 % of customers subscribe, yet the subscription cohort’s average order value is virtually unchanged (‑$0.38, p = 0.66). The “High‑Value Loyalists” already have the highest subscription rate (27.8 %) and the highest spend ($82.1 AOV), suggesting subscriptions can be a lever for premium customers rather than a blanket tactic.\n\n**Recommended Actions**  \n1. **Prioritise High‑Value Loyalty Programs:** Convert the “Rising Regulars” into true loyalists with a tiered VIP program (early‑access drops, free express shipping) and milestone rewards that do not rely on discounts.  \n2. **Re‑engineer Discount Strategy:** Phase out blanket discounts and replace them with spend‑threshold offers (e.g., $60+ free shipping for “Loyal Bargain Shoppers”) that encourage larger baskets while preserving margin.  \n3. **Targeted Subscription Upsell:** Roll out a subscription‑upgrade pilot for “High‑Value Loyalists” (e.g., exclusive “Premium Club” with added perks) and test its impact on AOV and repeat frequency, using the existing AB‑test framework to measure lift.  \n\nImplementing these steps should tighten margin, boost the lifetime value of the most profitable segments, and move the business toward the projected $4.07 M annual revenue target.",
+   "figures": 15,
+   "verified": 12,
+   "unverified": [
+    "$0.85",
+    "1.4 %",
+    "$0.38"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 5,
+   "seconds": 2.19,
+   "text": "**Executive Summary – Key Insights & Action Plan**\n\n**Top Findings**  \n1. **Revenue Concentration:** The top 20 % of customers generate 56.6 % of revenue, with the “High‑Value Loyalists” (24 % of the base) alone contributing 33 % of current sales and 33.4 % of projected annual revenue.  \n2. **Discount Impact:** Discounts are applied to 43 % of orders but only lift average order value by ≈ $0.85 (59.28 vs 60.13 USD) and are statistically insignificant (p = 0.27). The same pattern holds for subscriptions (p = 0.66).  \n3. **Growth Opportunity in “Loyal Bargain Shoppers”:** This segment (24 % of customers) shows high purchase frequency (20.5 yr⁻¹) but low basket size ( $37.1 ). An AB test of a $60 free‑shipping threshold predicts a modest $3 lift per order, yet the required lift to break even is only $5, making it a feasible lever.\n\n**Recommended Actions**  \n1. **Shift from Blanket Discounts to Value‑Based Perks:** Replace universal price cuts with tiered non‑price benefits (early‑access, free express shipping, loyalty points) for High‑Value Loyalists and Rising Regulars to protect margin while preserving engagement.  \n2. **Targeted Basket‑Size Growth for Loyal Bargain Shoppers:** Roll out the $60 free‑shipping offer (or similar spend‑threshold incentives) and monitor lift; complement with bundled/minimum‑spend promotions to raise the $37.1 average order toward the $60 threshold.  \n3. **Win‑Back & Upsell Campaign for Occasional Shoppers:** Deploy timed, personalized reminders before peak seasons paired with “extra‑purchase” offers (e.g., “add a matching accessory for 20 % off”) to move this 26 % segment toward higher frequency and revenue contribution.  \n\nImplementing these focused strategies will capitalize on the most profitable segments, improve margin by reducing ineffective discounts, and unlock incremental revenue from high‑frequency, price‑sensitive shoppers.",
+   "figures": 22,
+   "verified": 21,
+   "unverified": [
+    "$0.85"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 1,
+   "seconds": 2.03,
+   "text": "**Rising Regulars**  \n*Subject:* 🎉 Welcome to Your Next Milestone – Unlock Early‑Access Perks!  \n*Body:* Thanks for being one of our most active shoppers! As you hit 30+ orders this year, we’re inviting you to join our new subscription program for free express shipping and exclusive early‑access drops. Enjoy a limited‑time welcome offer – 15% off your next purchase when you subscribe today.\n\n---\n\n**High‑Value Loyalists**  \n*Subject:* Your VIP Status Just Got Better – Free Express Shipping & Early Access  \n*Body:* We value the loyalty you’ve shown with 38+ purchases, so we’re elevating you to our VIP tier. Enjoy free express shipping on every order and first‑look access to new collections. To thank you, we’ve reduced blanket discounts and added a special non‑price perk: a complimentary style consultation on your next visit.\n\n---\n\n**Loyal Bargain Shoppers**  \n*Subject:* Earn More Points & Bundle Up – Save Bigger on Your Favorites!  \n*Body:* Your love for great deals hasn’t gone unnoticed. Starting now, every dollar you spend earns double loyalty points, and you can unlock bundle discounts when you meet a $60 spend. Use these points for future savings and watch your basket size grow without sacrificing price.\n\n---\n\n**Occasional Shoppers**  \n*Subject:* We Miss You – Here’s a Quick Win‑Back Offer Just for You!  \n*Body:* It’s been a while since your last visit, and we’d love to see you back before the holiday rush. For a limited time, enjoy a personalized 20% off coupon on any item over $60 – the perfect excuse to add a fresh piece to your wardrobe and get ready for the season.",
+   "figures": 6,
+   "verified": 6,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 2,
+   "seconds": 1.76,
+   "text": "**Rising Regulars**  \n**Subject:** Welcome to Your Next Level – Exclusive Perks Inside!  \n**Body:** Hey there, rising star! We’ve set you up with a quick‑time welcome offer and a smooth onboarding to our subscription program so you can start earning milestone rewards right away. Keep the momentum going and enjoy early‑access perks that turn your regular visits into loyal‑member benefits.  \n\n---  \n\n**High‑Value Loyalists**  \n**Subject:** Your VIP Pass: Early Access + Free Express Shipping 🎁  \n**Body:** As one of our most valued shoppers, you now have a VIP tier that unlocks early‑access to new collections and complimentary express shipping on every order. We’re also shifting the focus from blanket discounts to exclusive, non‑price perks that reward your loyalty even more.  \n\n---  \n\n**Loyal Bargain Shoppers**  \n**Subject:** Earn Points Faster + Bundle Deals Just for You!  \n**Body:** Thanks for being a true bargain‑hunter! Starting today, every purchase adds extra loyalty points and we’re rolling out personalized bundle offers that let you hit the minimum‑spend threshold easier. Enjoy bigger baskets, bigger savings, and the satisfaction of getting more for less.  \n\n---  \n\n**Occasional Shoppers**  \n**Subject:** A Little Nudge – Special Offer Ahead of the Season!  \n**Body:** We’ve missed you! To welcome you back before the next peak season, here’s a targeted offer that makes that extra purchase irresistible. Grab the deal, enjoy a fresh find, and let us show you why coming back is always worth it.  ",
+   "figures": 0,
+   "verified": 0,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 3,
+   "seconds": 2.65,
+   "text": "**Rising Regulars**  \n*Subject:* 🎉 Welcome to Your Next Level – Exclusive Perks Inside!  \n*Body:* Thanks for being a frequent shopper with us! As a rising regular, enjoy a limited‑time welcome offer on your next purchase and start earning milestone rewards that unlock free express shipping and early‑access drops. Let’s turn your regular visits into a loyal‑member experience.\n\n---\n\n**High‑Value Loyalists**  \n*Subject:* Your VIP Status Just Got Better – Early Access & Free Express Shipping  \n*Body:* We appreciate the value you bring to our brand. As a High‑Value Loyalist, you now have exclusive early access to our newest collections plus complimentary express shipping on every order. We’re also scaling back generic discounts and rewarding you with premium, non‑price perks you’ll love.\n\n---\n\n**Loyal Bargain Shoppers**  \n*Subject:* Earn More Points & Unlock Personalized Picks – Shop Today!  \n*Body:* Your loyalty means the world to us! Earn extra loyalty points on every purchase and discover hand‑picked items curated just for you. Take advantage of our new minimum‑spend bundles to boost your basket size while enjoying special offers that keep your savings high.\n\n---\n\n**Occasional Shoppers**  \n*Subject:* We Miss You – A Special Offer Before the Season Starts!  \n*Body:* It’s been a while! To welcome you back, we’ve saved a targeted discount that triggers an extra purchase just in time for the upcoming peak season. Keep an eye on your inbox for win‑back reminders and a one‑time offer that makes your next shop even sweeter.",
+   "figures": 0,
+   "verified": 0,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 4,
+   "seconds": 2.02,
+   "text": "**Rising Regulars**  \n*Subject:* 🎉 Welcome to Your Next Level – Exclusive Perks Inside!  \n*Body:* Thanks for being a rising regular! To celebrate your growing loyalty, we’ve unlocked a limited‑time welcome offer just for you—use code **WELCOME10** for 10 % off your next purchase and enjoy early access to our newest arrivals. Keep shopping and watch your rewards stack up toward VIP status.\n\n---\n\n**High‑Value Loyalists**  \n*Subject:* Your VIP Access Is Here – Early‑Release Styles & Free Express Shipping  \n*Body:* As one of our most valued customers, you now belong to the VIP tier. Enjoy exclusive early access to the upcoming collection, plus free express shipping on every order. We’re also swapping blanket discounts for premium perks—think birthday gifts, personal styling, and invitation‑only events.\n\n---\n\n**Loyal Bargain Shoppers**  \n*Subject:* Earn More Points & Unlock Bigger Savings – Your Next Bundle Awaits!  \n*Body:* We love how you shop smart, so we’re giving you double loyalty points on any bundle of $50+ this week plus a minimum‑spend offer: spend $60 and get free shipping. Mix‑and‑match your favorites and watch your basket (and rewards) grow faster than ever.\n\n---\n\n**Occasional Shoppers**  \n*Subject:* A Little Nudge Before the Season Starts – Special Offer Inside!  \n*Body:* We miss you! To help you get back into the swing before the next peak season, here’s a personalized discount—$10 off any order over $75, valid for the next 7 days. Use code **WINBACK** at checkout and enjoy a fresh look just in time for the holidays.  ",
+   "figures": 6,
+   "verified": 1,
+   "unverified": [
+    "10 %",
+    "$50",
+    "$10",
+    "$75",
+    "7"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 5,
+   "seconds": 1.91,
+   "text": "**Rising Regulars**  \n*Subject:* 🎉 Welcome to Your Next Level – Unlock Early‑Access Perks!  \n*Body:* Thanks for being a frequent shopper with us! As a Rising Regular, you’re invited to join our new subscription program for exclusive early‑access drops and a special welcome gift. Enjoy a limited‑time 10% off your next order – just our way of saying thanks while you move toward loyal‑status.\n\n---\n\n**High‑Value Loyalists**  \n*Subject:* VIP Invitation: Free Express Shipping & Early Access 🛍️  \n*Body:* We value your loyalty and high spend, so we’re upgrading you to our VIP tier. Starting today you’ll receive free express shipping on every order and early access to new collections. Instead of blanket discounts, enjoy premium perks that keep your experience premium.\n\n---\n\n**Loyal Bargain Shoppers**  \n*Subject:* Earn More Points + Free Shipping on $60+ Orders!  \n*Body:* Your loyalty deserves rewards! Earn double loyalty points on every purchase and enjoy free shipping when you spend $60 or more. Pair these points with our curated “pick‑of‑the‑week” bundles to boost your basket size without sacrificing value.\n\n---\n\n**Occasional Shoppers**  \n*Subject:* 🎁 A Little Nudge – Extra Savings Just for You!  \n*Body:* We miss you! Come back before the next seasonal rush and receive a personalized 15% off coupon that’s only valid for your next purchase. Use it to add that perfect piece you’ve been eye‑browsing and turn an occasional visit into a new favorite find.",
+   "figures": 4,
+   "verified": 3,
+   "unverified": [
+    "10%"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 1,
+   "seconds": 2.27,
+   "text": "**Executive Summary for Head of Marketing**\n\n- The dataset shows a projected annual revenue of **$4,070,321** with a 95 % confidence interval ranging from **$3,925,955** to **$4,215,375**. The top 20 % of customers generate **56.6 %** of revenue, highlighting a strong concentration of value in a small segment.  \n- Discount usage is high across the board, with an overall discount rate of **43 %** and persona‑specific rates ranging from **41.1 %** (Rising Regulars) to **45.5 %** (Loyal Bargain Shoppers). The average order value with discounts (**$59.28**) is slightly lower than without discounts (**$60.13**), and the statistical test shows a non‑significant p‑value (**0.27**).  \n- Subscription uptake sits at **27 %** overall, with the highest persona rate (**27.8 %**) among High‑Value Loyalists. The subscription test also yields a non‑significant p‑value (**0.66**), suggesting limited impact on order value at present.\n\n**Recommended Actions**\n\n- Deploy a targeted loyalty program for the top‑20 % customer segment, focusing on non‑price perks and early‑access benefits to deepen engagement.  \n- Reduce blanket discount levels and replace them with minimum‑spend or bundle offers—e.g., a **[spend threshold]** free‑shipping promotion tested with Loyal Bargain Shoppers—to improve basket size without eroding margin.  \n- Accelerate subscription onboarding for High‑Value Loyalists, pairing it with milestone rewards and exclusive services to boost the subscription rate beyond the current **27 %**.  \n\nThese steps aim to shift revenue from discount reliance to value‑added experiences, leveraging the most profitable customer groups while expanding subscription participation.",
+   "figures": 17,
+   "verified": 16,
+   "unverified": [
+    "95 %"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 2,
+   "seconds": 2.34,
+   "text": "**Executive Summary**\n\n- The dataset shows 4 personas across 3,900 customers, generating $233,081 in revenue with an average order value of $59.76 and an overall rating of 3.75.  \n- Projected annual revenue is $4,070,321 (95 % CI $3,925,955 – $4,215,375), with the top 20 % of customers contributing 56.6 % of revenue; the “High‑Value Loyalists” segment alone accounts for 33.0 % of dataset revenue and 33.4 % of projected revenue.  \n- Discount experiments show a discount rate of 43.0 % with a negligible effect (p = 0.27), while subscription uptake is 27.0 % (p = 0.66), indicating limited impact of price incentives on overall spend.\n\n**Recommended Actions**\n\n- Prioritize “High‑Value Loyalists” with a VIP tier that includes early access and free express shipping, leveraging their high average order value of $82.1.  \n- Shift discount strategy for “Loyal Bargain Shoppers” toward minimum‑spend offers and bundles (e.g., the AB test “Spend $60 or more, get free shipping”) to encourage larger baskets without increasing discount depth.  \n- Deploy targeted win‑back campaigns for “Occasional Shoppers” before peak seasons, using personalized reminders rather than broad discounting, to improve retention without diluting margin.",
+   "figures": 19,
+   "verified": 18,
+   "unverified": [
+    "95 %"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 3,
+   "seconds": 1.86,
+   "text": "**Executive Summary**\n\nThe dataset shows that the “High‑Value Loyalists” segment, with 936 customers, drives the largest share of revenue (33 % of dataset revenue and 33.4 % of projected annual revenue) and already enjoys a high subscription rate (27.8 %). Conversely, “Occasional Shoppers” (1,028 customers) contribute only 4 % of projected annual revenue, indicating a large opportunity to lift value from this group. Overall discount usage is high (average discount rate ≈ 43 %) while the impact on order value is minimal (average order with discount $59.28 vs. without $60.13), suggesting discounts are not delivering strong incremental spend.\n\n**Recommended Actions**\n\n- Launch a targeted subscription‑onboarding program for “Rising Regulars” (24.6 % subscription rate) to move them toward the “High‑Value Loyalists” tier, using the outlined retention strategy.  \n- Replace broad discount offers with non‑price perks for “High‑Value Loyalists” to preserve margin while reinforcing loyalty.  \n- Deploy the “Spend $60 or more, get free shipping” test for “Loyal Bargain Shoppers” (45.5 % discount rate) to evaluate a minimum‑spend incentive that could increase basket size without eroding profitability.  ",
+   "figures": 12,
+   "verified": 12,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 4,
+   "seconds": 2.3,
+   "text": "**Executive Summary**\n\n- The dataset shows a projected annual revenue of **$4,070,321** (95 % CI $3,925,955 – $4,215,375). The top 20 % of customers generate **56.6 %** of revenue, indicating a strong concentration of value in a small segment.  \n- Discount usage is high across the board, with an overall discount rate of **43 %** and a modest impact on average order value (average with discount **$59.28**, without discount **$60.13**, p‑value 0.27). Subscription uptake is lower at **27 %**, also showing little effect on order size (p‑value 0.66).  \n- Among personas, “High‑Value Loyalists” (936 customers) contribute the largest share of revenue (**33 %** of dataset revenue, **33.4 %** of projected revenue) and have the highest average order value (**$82.1**). In contrast, “Occasional Shoppers” (1,028 customers) represent **26.4 %** of the base but only **4.0 %** of projected revenue, with just **2.7** purchases per year.\n\n**Recommended Actions**\n\n- Focus retention and upsell programs on the top‑20 % customer group, leveraging the “Convert to loyalists” strategy for Rising Regulars and the VIP tier for High‑Value Loyalists.  \n- Re‑evaluate the blanket discount strategy; shift toward non‑price perks and targeted minimum‑spend offers (e.g., [offer]) to improve margin while still engaging discount‑sensitive segments.  \n- Accelerate subscription onboarding for high‑value segments and test win‑back campaigns for occasional shoppers using a placeholder incentive such as [offer] before peak seasons.",
+   "figures": 21,
+   "verified": 20,
+   "unverified": [
+    "95 %"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 5,
+   "seconds": 3.61,
+   "text": "**Executive Summary – Key Findings**\n\n- The dataset shows a strong concentration of revenue in Clothing (44.7 % of sales) and Accessories (31.8 %), together accounting for the majority of current earnings.  \n- Projected annual revenue is forecast at **$4,070,321**, with a 95 % confidence interval ranging from **$3,925,955** to **$4,215,375**. The top 20 % of customers are expected to deliver 56.6 % of that total.  \n- Among personas, “Rising Regulars” and “High‑Value Loyalists” together generate the largest share of projected revenue (44.7 % + 33.4 % ≈ 78 %). Their discount rates are around 41 %–43 % and subscription uptake is above 24 %, while statistical tests show discount and subscription effects are not significant (p‑values 0.27 and 0.66).\n\n**Recommended Actions**\n\n- Prioritize targeted campaigns for the high‑value personas, focusing on subscription onboarding and VIP perks to deepen loyalty.  \n- Allocate marketing spend to boost Clothing and Accessories, using the identified best‑seller items (Blouse, Shirt, Dress, Pants, Scarf, Shorts) as anchors for cross‑sell bundles.  \n- Launch a pilot A/B test for a minimum‑spend incentive (e.g., “Spend $60, get free shipping”) with the Loyal Bargain Shoppers, using the provided parameters and placeholders for creative assets ([offer], [duration], [budget]).",
+   "figures": 17,
+   "verified": 15,
+   "unverified": [
+    "95 %",
+    "78 %"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 1,
+   "seconds": 2.07,
+   "text": "**Rising Regulars**  \n*Subject:* Welcome to your next level – exclusive perks inside!  \n*Body:* As you move toward becoming a loyalist, enjoy a small time‑limited welcome offer and start earning milestone rewards. Let’s upgrade your experience with a quick subscription onboarding step.\n\n**High‑Value Loyalists**  \n*Subject:* VIP access just for you – unlock early releases!  \n*Body:* Your premium status earns you early access to new collections and free express shipping. We’re also shifting away from blanket discounts to bring you more non‑price perks that match your high‑value shopping style.\n\n**Loyal Bargain Shoppers**  \n*Subject:* Boost your basket – special bundle inside!  \n*Body:* Earn loyalty points and enjoy personalized picks while taking advantage of minimum‑spend offers and bundles designed to grow your basket size. This is the perfect time to make the most of your [offer].\n\n**Occasional Shoppers**  \n*Subject:* We miss you – a quick win‑back reminder!  \n*Body:* Before the next peak season, we’ve prepared a targeted offer that can trigger an extra purchase and bring you back into the fold. Keep an eye out for a special [offer] crafted just for you.",
+   "figures": 0,
+   "verified": 0,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 2,
+   "seconds": 1.86,
+   "text": "**Rising Regulars**  \n*Subject:* Welcome to your next level of rewards!  \n*Body:* As a Rising Regular, you’ll enjoy a quick‑start subscription onboarding plus milestone rewards that grow with every purchase. Look out for a small time‑limited welcome offer designed just for you — [offer] — and start unlocking higher value today.  \n\n**High‑Value Loyalists**  \n*Subject:* Exclusive VIP perks just for you  \n*Body:* Your VIP tier gives you early access to new collections and free express shipping on every order. We’re shifting away from blanket discounts and focusing on non‑price perks that match your high‑value loyalty.  \n\n**Loyal Bargain Shoppers**  \n*Subject:* Boost your basket with a special bundle  \n*Body:* Earn loyalty points and receive personalized picks, plus a minimum‑spend offer that helps you reach a bigger basket size. This limited‑time bundle is crafted to turn your frequent bargains into even greater savings.  \n\n**Occasional Shoppers**  \n*Subject:* We miss you – here’s a reason to shop again  \n*Body:* Before the next peak season, we’ll send you a win‑back reminder with a targeted offer that encourages an extra purchase. Keep an eye out for a personalized discount that’s perfect for your occasional shopping rhythm.",
+   "figures": 0,
+   "verified": 0,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 3,
+   "seconds": 1.79,
+   "text": "**Rising Regulars**  \n*Subject:* Unlock Your Next Milestone Reward – Exclusive Subscription Perks Inside!  \n*Body:* As a valued Rising Regular, you’re invited to join our new subscription program – enjoy early onboarding benefits and milestone rewards that match your 24.6 % subscription rate. Plus, take advantage of a small time‑limited welcome offer reflecting our 41.1 % discount rate, designed to keep your average order value climbing.\n\n**High‑Value Loyalists**  \n*Subject:* VIP Access Just for You – Elevate Your Shopping Experience  \n*Body:* Your loyalty earns you a place in our VIP tier, where you’ll receive early access to collections and free express shipping, aligning with the 27.8 % subscription rate for this group. We’re also shifting away from blanket discounts, focusing on non‑price perks while maintaining a 43.1 % discount rate to protect your premium experience.\n\n**Loyal Bargain Shoppers**  \n*Subject:* Boost Your Basket – New Minimum‑Spend Offer Inside!  \n*Body:* Earn extra points and personalized picks with our loyalty program, reflecting a 29.2 % subscription rate for Loyal Bargain Shoppers. Try our minimum‑spend offer – spend $60 or more and enjoy free shipping – supporting the 45.5 % discount rate strategy aimed at growing basket size.\n\n**Occasional Shoppers**  \n*Subject:* We Miss You – Special Win‑Back Offer Awaits!  \n*Body:* Before the next peak season, we’ll send you a friendly reminder to reactivate your shopping habit, matching the 26.6 % subscription rate for Occasional Shoppers. Look out for targeted offers that trigger an extra purchase, aligned with the 42.5 % discount rate to bring you back quickly.",
+   "figures": 9,
+   "verified": 9,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 4,
+   "seconds": 1.79,
+   "text": "**Rising Regulars**  \n*Subject:* Unlock Your Next Milestone Reward!  \n*Body:* We’re excited to welcome you deeper into our community—enjoy a small time‑limited welcome offer on your next purchase and start earning points toward exclusive rewards. Let’s turn your regular visits into loyalist benefits with easy subscription onboarding.\n\n**High‑Value Loyalists**  \n*Subject:* Your VIP Access Is Here – Early Releases & Free Express Shipping  \n*Body:* As a valued loyalist, you now have early access to our newest collections plus complimentary express shipping on all orders. We’re also scaling back blanket discounts and focusing on premium, non‑price perks just for you.\n\n**Loyal Bargain Shoppers**  \n*Subject:* Boost Your Basket – Spend [spend threshold] for Free Shipping!  \n*Body:* Take advantage of a minimum‑spend offer that adds free shipping when you reach the threshold, and explore bundled deals designed to grow your basket size. Earn loyalty points on every pick and enjoy personalized product recommendations.\n\n**Occasional Shoppers**  \n*Subject:* We Miss You – A Special Offer Before the Season Starts  \n*Body:* A friendly reminder to swing by before the peak season with a targeted offer that encourages an extra purchase. Re‑engage with us and discover new arrivals that match your style, plus a chance to join our subscription program.",
+   "figures": 0,
+   "verified": 0,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 5,
+   "seconds": 1.94,
+   "text": "**Rising Regulars**  \n*Subject:* Unlock Your Next Milestone – Exclusive Subscription Perks Inside!  \nBody: We’re excited to welcome you deeper into our community with a smooth subscription onboarding that gives you early‑access rewards as you hit new purchase milestones. Keep enjoying your average order value of around $60.59 and watch your annual value grow toward $1,819.\n\n**High‑Value Loyalists**  \n*Subject:* Your VIP Access Is Here – Early Releases & Free Express Shipping!  \nBody: As a valued loyalist, you now have priority entry to new collections plus complimentary express shipping on every order. With an average order value of $82.1, this tier helps you maintain an annual spend of roughly $1,453 while enjoying reduced blanket discounts.\n\n**Loyal Bargain Shoppers**  \n*Subject:* Earn More Points – Personalized Picks & Bundle Savings!  \nBody: Boost your basket size with our new loyalty‑points program and specially curated bundles that match your style. Your average order sits near $37.1, and these offers are designed to lift your annual contribution toward $780.\n\n**Occasional Shoppers**  \n*Subject:* We Miss You – A Targeted Offer to Spark Your Next Purchase!  \nBody: A quick reminder before the peak season: enjoy a tailored offer that encourages an extra purchase and brings your average order back to about $59.28. Let’s turn this visit into a lasting habit and grow your annual value toward $158.",
+   "figures": 8,
+   "verified": 8,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 1,
+   "seconds": 1.46,
+   "text": "**Executive Summary – Head of Marketing**\n\n1. **Revenue Concentration & Growth Opportunity**  \n   - Top 20 % of customers generate 56.6 % of current revenue and are projected to drive 44.7 % of the annual revenue target ($4.07 M).  \n   - The “Rising Regulars” segment, though only 25.6 % of the customer base, already contributes 26 % of current revenue and is expected to rise to 44.7 % of projected revenue with a high annual value ($1,819/customer).\n\n2. **Limited Impact of Current Discount & Subscription Tactics**  \n   - Across all segments, discounts and subscriptions show negligible lift (p > 0.25) and slightly lower average order values when applied, indicating that blanket price reductions are not driving higher spend.\n\n3. **Best‑Seller Quality Gap**  \n   - Six of the top 10 best‑selling items have low ratings, suggesting a mismatch between popularity and customer satisfaction that could erode long‑term loyalty.\n\n**Recommended Actions**\n\n1. **Targeted Loyalty Program for Rising Regulars** – Launch a subscription‑onboarding funnel with milestone rewards and exclusive early‑access perks to convert them into high‑value loyalists.  \n2. **Value‑Based Discounting** – Replace blanket price cuts with minimum‑spend free‑shipping offers (e.g., $60+ for “Loyal Bargain Shoppers”) and bundle incentives to increase basket size without eroding margins.  \n3. **Product Quality Refresh** – Conduct a rapid review of the six low‑rated best‑sellers, replacing or redesigning them to improve ratings, thereby sustaining repeat purchase momentum across all segments.",
+   "figures": 11,
+   "verified": 9,
+   "unverified": [
+    "0.25",
+    "10"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 2,
+   "seconds": 1.5,
+   "text": "**Executive Summary – Head of Marketing**\n\n1. **Revenue Concentration** – The top 20 % of customers generate 56.6 % of current revenue and are projected to account for 44.7 % of next‑year sales. These “Rising Regulars” and “High‑Value Loyalists” together represent 49.6 % of the customer base but drive 59.4 % of projected revenue, underscoring the need to deepen engagement with high‑value segments.\n\n2. **Discount Effectiveness** – Current discounting (43 % rate) shows no statistically significant lift in order value (p = 0.27) or subscription uptake (p = 0.66). This suggests that blanket price reductions are eroding margins without driving higher spend.\n\n3. **Category Mix & Best‑Sellers** – Clothing dominates revenue (44.7 %) but six best‑selling items have low ratings, indicating potential quality or fit issues that could hurt long‑term loyalty.\n\n**Recommended Actions**\n\n1. **Tiered Loyalty Program** – Launch a “VIP” tier for High‑Value Loyalists with early access, free express shipping, and personalized recommendations, while offering a “Rising Regulars” subscription onboarding with milestone rewards to convert them into long‑term loyalists.\n\n2. **Targeted, Value‑Based Promotions** – Replace blanket discounts with targeted, spend‑threshold offers (e.g., $60+ free shipping for Loyal Bargain Shoppers) and bundle incentives that increase basket size without eroding margins.\n\n3. **Product Quality Review** – Conduct a rapid audit of the six low‑rating best‑sellers, adjust sizing/fit or quality controls, and use customer feedback loops to improve ratings, thereby sustaining high revenue from the Clothing category.",
+   "figures": 10,
+   "verified": 8,
+   "unverified": [
+    "49.6 %",
+    "59.4 %"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 3,
+   "seconds": 1.25,
+   "text": "**Executive Summary – Marketing Insights (≈150 words)**  \n\n1. **Revenue Concentration & Growth Potential** – The top 20 % of customers generate 56.6 % of current revenue and are projected to account for 44.7 % of the next‑year revenue. This confirms a highly skewed spend pattern and a clear opportunity to upscale the “High‑Value Loyalists” segment.  \n\n2. **Segment‑Specific Discount Sensitivity** – Across all personas, discounts do not significantly lift average order value (p > 0.25). However, “Loyal Bargain Shoppers” show the highest discount rate (45.5 %) yet the lowest average order value ($37.1), indicating a price‑sensitive group that could be nudged with value‑add offers rather than price cuts.  \n\n3. **A/B Test Opportunity** – A planned $60 free‑shipping promotion for “Loyal Bargain Shoppers” has a detectable lift of $3 and a break‑even lift of $5, suggesting a cost‑effective way to increase basket size and move these customers toward higher‑value tiers.  \n\n**Recommended Actions**  \n- **VIP Upsell Program**: Launch a tiered loyalty program for “High‑Value Loyalists” (early access, express shipping) to deepen engagement and raise annual value.  \n- **Value‑Add Bundles for Bargain Shoppers**: Replace blanket discounts with minimum‑spend bundles and personalized recommendations to increase basket size without eroding margins.  \n- **Execute the Free‑Shipping A/B Test**: Deploy the $60 threshold offer immediately, monitor lift, and roll out to all “Loyal Bargain Shoppers” if results meet the $5 break‑even target.",
+   "figures": 12,
+   "verified": 10,
+   "unverified": [
+    "150",
+    "0.25"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 4,
+   "seconds": 1.17,
+   "text": "**Executive Summary – Head of Marketing**\n\nOur analysis of 3,900 customers reveals that **Rising Regulars** drive the highest projected revenue (44.7 % of 4.07 M USD) and represent 25.6 % of the base, yet they are not yet fully leveraged. **High‑Value Loyalists** contribute 33.4 % of projected revenue with an annual value of $1,453, but their discount appetite (43.1 %) risks eroding margins. **Loyal Bargain Shoppers** constitute 24 % of the customer base and are highly price‑sensitive (45.5 % discount rate), yet they offer the most potential for basket expansion.\n\n**Recommended Actions**\n\n1. **Launch a Subscription Onboarding for Rising Regulars** – introduce a tiered loyalty program with early‑access and free express shipping to convert 20 % of this segment into high‑value loyalists, targeting a 15 % lift in annual revenue per customer.  \n2. **Re‑engineer Discount Strategy for High‑Value Loyalists** – replace blanket price cuts with non‑price perks (exclusive previews, complimentary styling sessions) to preserve margin while maintaining engagement.  \n3. **Implement Minimum‑Spend Free Shipping for Loyal Bargain Shoppers** – roll out the $60+ free shipping pilot across 50 % of this group; a 3 % lift in average basket size is projected to offset the 5 % break‑even lift, boosting revenue by ~$30 k in the first quarter.",
+   "figures": 16,
+   "verified": 13,
+   "unverified": [
+    "50 %",
+    "3 %",
+    "$30 k"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "executive_summary",
+   "run": 5,
+   "seconds": 1.21,
+   "text": "**Executive Summary – Marketing Insights (≈150 words)**  \n\n1. **Revenue Concentration** – 56.6 % of projected revenue comes from the top 20 % of customers, who also represent 44.7 % of the current dataset’s revenue. These high‑value shoppers (Rising Regulars and High‑Value Loyalists) drive 89.7 % of projected revenue, underscoring the need to deepen engagement with this segment.  \n\n2. **Discount & Subscription Impact** – Current 43 % discount rate yields negligible lift (p = 0.27) and a 0.34 % drop in average order value. Subscription uptake is low (27 %) and similarly ineffective (p = 0.66). Price‑driven incentives are not converting; instead, non‑price perks should be prioritized for High‑Value Loyalists.  \n\n3. **Best‑Seller Quality Gap** – Six of the top‑10 best sellers have below‑average ratings, risking long‑term brand perception and repeat purchase rates.  \n\n**Recommended Actions**  \n\n- **Targeted Loyalty Program**: Convert Rising Regulars into “Loyalists” via subscription onboarding and milestone rewards, while offering High‑Value Loyalists VIP perks (early access, free express).  \n- **Value‑Based Promotions**: Replace blanket discounts with non‑price incentives (free shipping, exclusive content) for High‑Value Loyalists; introduce minimum‑spend free‑shipping for Loyal Bargain Shoppers to boost basket size.  \n- **Product Quality Refresh**: Audit and improve the six low‑rating best sellers, or replace them with higher‑rated alternatives, to protect brand reputation and sustain repeat sales.",
+   "figures": 11,
+   "verified": 7,
+   "unverified": [
+    "150",
+    "89.7 %",
+    "0.34 %",
+    "10"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 1,
+   "seconds": 1.14,
+   "text": "**Rising Regulars**\n\n*Subject:* “Welcome to the Loyalty Club – Your First Reward Inside”\n\n*Body:*  \nHi [Name], thank you for being one of our rising regulars! As a thank‑you, we’re giving you a 15 % welcome discount on your next purchase—just use code WELCOME15 at checkout. We’re also excited to invite you to our new subscription onboarding program, where you’ll unlock early access to fresh arrivals and milestone rewards.  \n\n---\n\n**High‑Value Loyalists**\n\n*Subject:* “VIP Alert: Exclusive Perks Just for You”\n\n*Body:*  \nDear [Name], you’re a valued member of our VIP tier, and we’re thrilled to offer you free express shipping on all orders for the next month. Plus, enjoy early access to our upcoming collection—because you deserve the best, every time.  \n\n---\n\n**Loyal Bargain Shoppers**\n\n*Subject:* “Spend $60, Get Free Shipping – Limited Time”\n\n*Body:*  \nHey [Name], we’ve tailored a special offer just for you: spend $60 or more and we’ll cover your shipping cost. It’s our way of saying thanks for shopping smart—and we’re adding personalized picks to your wishlist so you never miss a great deal.  \n\n---\n\n**Occasional Shoppers**\n\n*Subject:* “Back‑in‑Style: Your Exclusive Return Offer Inside”\n\n*Body:*  \nHi [Name], we miss you! Come back this season and enjoy a 20 % discount on your next order—use code WELCOME20 at checkout. We’ve also added a quick reminder to our email list so you’ll never miss a sale or new arrival again.",
+   "figures": 4,
+   "verified": 4,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 2,
+   "seconds": 1.47,
+   "text": "**Rising Regulars**\n\n*Subject:* Unlock Your Next Reward – A Special Welcome Gift Inside  \n*Body:* Thank you for being one of our most frequent shoppers! As a token of appreciation, enjoy a limited‑time 10 % discount on your next purchase. Keep collecting points and watch your rewards grow—your loyalty deserves the best.  \n\n---\n\n**High‑Value Loyalists**\n\n*Subject:* VIP Alert: Early Access to Our New Collection + Free Express Shipping  \n*Body:* You’re a valued member of our VIP circle, so we’re giving you first pick of our latest arrivals—plus free express shipping on every order for the next month. Keep enjoying exclusive perks and let us know how we can make your experience even better.  \n\n---\n\n**Loyal Bargain Shoppers**\n\n*Subject:* Spend $60, Get Free Shipping – Plus a Bundle Bonus!  \n*Body:* Love a great deal? Spend $60 or more and we’ll waive your shipping fee. Add a curated bundle to your cart and receive an extra 15 % off—just our way of saying thank you for shopping smart.  \n\n---\n\n**Occasional Shoppers**\n\n*Subject:* We Miss You – Here’s a 15 % Off Coupon to Come Back!  \n*Body:* It’s been a while since your last visit, and we’d love to welcome you back. Use code WELCOME15 at checkout for 15 % off your next purchase—plus a special gift if you shop before the end of the month. Your next adventure awaits!",
+   "figures": 6,
+   "verified": 5,
+   "unverified": [
+    "10 %"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 3,
+   "seconds": 1.41,
+   "text": "**Rising Regulars**\n\n*Subject:* “Welcome to the Next Level – Your Exclusive Loyalty Invite Inside”\n\n*Body:*  \nHi [Name], thank you for being one of our most frequent shoppers! We’re excited to offer you a personalized subscription onboarding experience with milestone rewards that unlock free shipping and early access to new arrivals. Start your journey to becoming a true loyalist today—your next purchase is just the beginning.\n\n---\n\n**High‑Value Loyalists**\n\n*Subject:* “VIP Alert: Unlock Early Access & Free Express Shipping”\n\n*Body:*  \nDear [Name], as one of our top spenders, you’re invited to our exclusive VIP tier. Enjoy early access to limited‑edition collections and complimentary express shipping on every order. Your loyalty deserves the best—join the VIP club now and elevate your shopping experience.\n\n---\n\n**Loyal Bargain Shoppers**\n\n*Subject:* “Your New Loyalty Points & Bundle Deals Await!”\n\n*Body:*  \nHey [Name], we’ve noticed you love a good deal—so we’re rewarding you with loyalty points for every purchase and special bundle offers that grow your basket while keeping prices low. Check out your personalized picks and start earning points toward free shipping and future discounts.\n\n---\n\n**Occasional Shoppers**\n\n*Subject:* “We Miss You! Come Back for a Surprise Gift”\n\n*Body:*  \nHi [Name], we’ve been thinking about you and want to welcome you back with a special offer. Use your personalized coupon before the next season starts and enjoy an extra purchase boost—just a friendly nudge to make your next visit even sweeter.",
+   "figures": 0,
+   "verified": 0,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 4,
+   "seconds": 1.63,
+   "text": "**Rising Regulars**\n\n- **Subject:** “Your next milestone is just a click away – exclusive welcome rewards inside!”\n- **Body:**  \n  Hey [Name], you’re already a rising star in our community! As a thank‑you for your frequent visits, enjoy a limited‑time welcome offer—save 15 % on your next order and unlock early access to our upcoming collection. Keep up the momentum and watch your rewards grow with every purchase.\n\n---\n\n**High‑Value Loyalists**\n\n- **Subject:** “VIP Alert: Unlock early access & free express shipping on your next order”\n- **Body:**  \n  Dear [Name], you’re a valued member of our VIP tier, and we’re excited to reward your loyalty. Use your exclusive early‑access code to shop before anyone else and enjoy free express shipping on all orders over $100. Your continued support keeps the perks coming—thank you for being a true brand ambassador.\n\n---\n\n**Loyal Bargain Shoppers**\n\n- **Subject:** “Spend $60, get free shipping + a surprise gift on us!”\n- **Body:**  \n  Hi [Name], we’ve tailored a special deal just for you: spend $60 or more and receive free shipping plus a complimentary gift with your order. Plus, earn extra loyalty points on every purchase—your savings stack up with every bundle. Shop smart, earn more, and enjoy the perks you deserve.\n\n---\n\n**Occasional Shoppers**\n\n- **Subject:** “We miss you! Come back for a 20 % off your next order”\n- **Body:**  \n  Hello [Name], it’s been a while since your last visit, and we’ve missed you. Here’s a 20 % discount on your next purchase—just use code WELCOME20 at checkout. We’re excited to welcome you back and help you find something new you’ll love.",
+   "figures": 6,
+   "verified": 5,
+   "unverified": [
+    "$100"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "baseline",
+   "task": "campaign_drafts",
+   "run": 5,
+   "seconds": 1.43,
+   "text": "**Rising Regulars**\n\n*Subject:* Unlock Your Next Reward – Exclusive Welcome Offer Inside  \n*Body:* Thank you for being one of our most frequent shoppers! As a token of appreciation, enjoy a limited‑time 15 % discount on your next purchase. Keep shopping and earn points toward a free express shipping upgrade—your loyalty deserves it.\n\n---\n\n**High‑Value Loyalists**\n\n*Subject:* VIP Alert: Early Access & Free Shipping Just for You  \n*Body:* You’re a valued member of our VIP tier, and we’re excited to give you first look at our newest collection. Plus, enjoy complimentary express shipping on all orders this month—no promo code needed. Keep enjoying the perks that make shopping effortless.\n\n---\n\n**Loyal Bargain Shoppers**\n\n*Subject:* Spend $60, Get Free Shipping – Your Basket Awaits  \n*Body:* We’ve tailored a special offer just for you: spend $60 or more and we’ll cover the shipping cost. Mix and match your favorite items, and watch your savings grow—because great style shouldn’t break the bank.\n\n---\n\n**Occasional Shoppers**\n\n*Subject:* We Miss You – Here’s a Sweet Deal to Come Back  \n*Body:* It’s been a while! Re‑discover our latest arrivals and enjoy a 20 % discount on your next purchase. We’ll send you a reminder before the next big sale so you never miss an opportunity to shop smarter.",
+   "figures": 4,
+   "verified": 4,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 1,
+   "seconds": 1.61,
+   "text": "**Executive Summary**\n\nOur current portfolio of 3,900 customers generates $233,081 in revenue, with an average order value of $59.76 and an overall rating of 3.75. The top 20 % of customers contribute 56.6 % of revenue, underscoring the importance of high‑value segments. Clothing dominates with 44.7 % of sales, followed by Accessories at 31.8 %.  \n\n**Key Findings**  \n- **High‑Value Loyalists** (936 customers) drive 33.0 % of dataset revenue and 33.4 % of projected annual revenue, yet their discount rate (43.1 %) is higher than their average order value, indicating a potential for margin erosion.  \n- **Rising Regulars** (999 customers) represent 25.6 % of customers but account for 26.0 % of current revenue and 44.7 % of projected revenue, showing strong growth potential.  \n- **Loyal Bargain Shoppers** (937 customers) spend the least ($37.10 avg order) but have the highest discount rate (45.5 %) and a strong propensity for bundle offers, suggesting a lever for basket expansion.  \n\n**Recommended Actions**  \n- Re‑evaluate discount structures for High‑Value Loyalists, shifting from blanket price cuts to non‑price perks that preserve margin.  \n- Accelerate subscription onboarding for Rising Regulars, offering milestone rewards to convert them into loyalists.  \n- Pilot a minimum‑spend free‑shipping offer for Loyal Bargain Shoppers, using the existing A/B test framework to validate lift before scaling.",
+   "figures": 19,
+   "verified": 19,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 2,
+   "seconds": 1.8,
+   "text": "**Executive Summary – Head of Marketing**\n\n**Key Findings**  \n- The **Rising Regulars** persona drives 25.6 % of current customers yet accounts for 44.7 % of projected annual revenue, with an annual value per customer of 1819 USD.  \n- **High‑Value Loyalists** hold 24.0 % of customers and contribute 33.4 % of projected revenue, averaging 82.1 USD per order.  \n- **Loyal Bargain Shoppers** represent 24.0 % of customers but only 17.9 % of projected revenue, averaging 37.1 USD per order, and exhibit the highest discount rate at 45.5 %.\n\n**Recommended Actions**  \n- **Scale subscription onboarding** for Rising Regulars, leveraging their 24.6 % subscription rate to move them toward loyalist status.  \n- **Introduce VIP perks** for High‑Value Loyalists, reducing blanket discounts and offering early access and free express shipping to reinforce their 27.8 % subscription rate.  \n- **Test a minimum‑spend free‑shipping offer** for Loyal Bargain Shoppers (spend threshold 60 USD) to lift basket size, using the existing A/B test framework (226 customers per group, 3‑week duration).",
+   "figures": 15,
+   "verified": 15,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 3,
+   "seconds": 1.48,
+   "text": "**Executive Summary**\n\nOur analysis of the current customer dataset (3,900 customers, 4 personas) reveals three critical insights:\n\n1. **Revenue Concentration** – The top 20 % of customers account for 56.6 % of revenue, yet only 20 % of the customer base. This high concentration underscores the importance of nurturing high‑value segments.\n2. **Category Performance** – Clothing drives 44.7 % of revenue, followed by Accessories at 31.8 %. Footwear and Outerwear contribute 15.5 % and 7.9 % respectively, indicating a strong focus on apparel.\n3. **Discount Efficacy** – Current discount rates (43.0 %) show no statistically significant lift in average order value (p = 0.27). Similarly, subscription incentives (27.0 %) do not produce a significant difference in order value (p = 0.66).\n\n**Recommended Actions**\n\n- **Targeted Upsell for High‑Value Loyalists** – Leverage the “VIP tier” strategy to deepen engagement, offering early access and free express shipping to the 936 High‑Value Loyalists.\n- **Refine Discount Strategy for Rising Regulars** – Replace blanket price cuts with phased, time‑limited welcome offers, aligning with their 41.1 % discount preference and 24.6 % subscription rate.\n- **Pilot Minimum‑Spend Promotion for Loyal Bargain Shoppers** – Deploy the $60 free‑shipping offer (226 test customers, 3‑week duration) to validate incremental lift before a broader rollout.\n\nThese actions focus on high‑impact segments, reinforce category strengths, and test more effective incentive structures.",
+   "figures": 19,
+   "verified": 19,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 4,
+   "seconds": 1.71,
+   "text": "Executive Summary – Head of Marketing  \n\n**Key Findings**  \n- **Revenue Concentration**: The top 20 % of customers generate 56.6 % of the projected annual revenue, underscoring the importance of high‑value segments.  \n- **Category Mix**: Clothing accounts for 44.7 % of revenue, followed by Accessories at 31.8 %, indicating that these two categories drive most sales.  \n- **Discount Impact**: The current discount rate is 43.0 %, yet the average order with discounts is only $59.28 versus $60.13 without, and the p‑value of 0.27 suggests no significant lift.\n\n**Recommended Actions**  \n- **Targeted Upsell**: Deploy a tiered loyalty program for “High‑Value Loyalists” (82.1 USD avg order) to reinforce their 33.4 % projected revenue share.  \n- **Category‑Focused Promotions**: Create a seasonal push for Clothing and Accessories, leveraging their combined 76.5 % share, while monitoring performance in Footwear and Outerwear.  \n- **AB‑Test Low‑Spend Offer**: Run the “Spend $60 or more, get free shipping” test for “Loyal Bargain Shoppers” (226 customers per group, 3‑week duration) to validate a minimum detectable effect of $3 and a break‑even lift of $5.",
+   "figures": 16,
+   "verified": 15,
+   "unverified": [
+    "76.5 %"
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "executive_summary",
+   "run": 5,
+   "seconds": 2.18,
+   "text": "Executive Summary – Head of Marketing  \n\n**Key Findings**  \n- The *Rising Regulars* segment dominates revenue, accounting for 44.7 % of projected annual revenue and 26.0 % of current dataset revenue, while averaging 60.59 USD per order.  \n- *High‑Value Loyalists* drive 33.4 % of projected revenue with an average order of 82.1 USD, yet their discount rate (43.1 %) is high relative to their value.  \n- The *Loyal Bargain Shoppers* group, though lower in average spend (37.1 USD), represents 17.9 % of projected revenue and shows the highest discount rate (45.5 %) and subscription uptake (29.2 %).\n\n**Recommended Actions**  \n- **Targeted Loyalty Upsell**: Convert *Rising Regulars* to a loyalty tier with early‑access perks, leveraging their 30.1 purchases per year.  \n- **Discount Optimization for High‑Value Loyalists**: Shift from blanket price cuts to non‑price perks, reducing discount exposure while preserving their 82.1 USD spend.  \n- **Spend‑Threshold Campaign for Bargain Shoppers**: Deploy the proven “Spend $60 or more, get free shipping” offer (minimum spend 60 USD) to lift basket size, as the A/B test shows a detectable lift of 3 USD per customer.",
+   "figures": 15,
+   "verified": 15,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 1,
+   "seconds": 1.74,
+   "text": "**Rising Regulars**  \nSubject: Unlock Your Next Reward – Just for You!  \nBody: Thank you for being one of our most frequent shoppers. As a Rising Regular, you’re invited to try our new subscription onboarding program and enjoy milestone rewards that grow with every purchase. Keep an eye out for a small, time‑limited welcome offer that will be phased out soon – it’s our way of saying thanks for staying loyal.  \n\n---\n\n**High‑Value Loyalists**  \nSubject: VIP Access: Early Shopping & Free Express Shipping  \nBody: You’re a valued member of our High‑Value Loyalists. Join our VIP tier to get early access to new collections and free express shipping on all orders. We’re also reducing blanket discounts in favor of non‑price perks that enhance your shopping experience.  \n\n---\n\n**Loyal Bargain Shoppers**  \nSubject: Spend $60, Get Free Shipping – Limited Time!  \nBody: As a Loyal Bargain Shopper, you’ll love our new spend‑threshold offer: spend $60 or more and receive free shipping. This promotion is designed to boost basket size while keeping prices low. Plus, enjoy personalized picks and loyalty points that reward every purchase.  \n\n---\n\n**Occasional Shoppers**  \nSubject: We Miss You – Special Offer Inside  \nBody: We’ve noticed you haven’t shopped with us in a while. To welcome you back, we’re sending a targeted offer that triggers an extra purchase before the next peak season. Stay tuned for a win‑back reminder that’s just right for your shopping habits.",
+   "figures": 2,
+   "verified": 2,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 2,
+   "seconds": 1.52,
+   "text": "**Rising Regulars**\n\nSubject: Welcome to Your New Loyalty Level – Enjoy a Special Offer  \nBody: As a Rising Regular, you’re invited to join our subscription onboarding program and earn milestone rewards. Take advantage of a small, time‑limited welcome offer that phases out as you progress.\n\n---\n\n**High‑Value Loyalists**\n\nSubject: Exclusive VIP Perks Just for You  \nBody: Your loyalty deserves the VIP tier—early access to new collections and free express shipping await. We’re reducing blanket discounts and offering non‑price perks to keep you delighted.\n\n---\n\n**Loyal Bargain Shoppers**\n\nSubject: Unlock Bigger Savings on Your Next Order  \nBody: Earn loyalty points and receive personalized picks that match your style. Use our minimum‑spend offer: spend $60 or more and get free shipping, plus bundles that grow your basket size.\n\n---\n\n**Occasional Shoppers**\n\nSubject: We Miss You – Here’s a Chance to Return  \nBody: Win‑back reminders are coming your way before peak seasons. Targeted offers are designed to trigger an extra purchase and bring you back to shop again.",
+   "figures": 1,
+   "verified": 1,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 3,
+   "seconds": 2.42,
+   "text": "**Rising Regulars**\n\nSubject: Unlock your next milestone reward  \nBody: We’re excited to welcome you to our loyalty program—your next milestone reward is just a few clicks away. Enjoy a small, time‑limited welcome offer that phases out as you progress, and take advantage of subscription onboarding for even more perks.\n\n**High‑Value Loyalists**\n\nSubject: Exclusive early access just for you  \nBody: As a VIP tier member, you’re invited to early access to our newest collections and free express shipping on every order. We’re reducing blanket discounts and instead offering non‑price perks that match your high‑value status.\n\n**Loyal Bargain Shoppers**\n\nSubject: Spend $60, get free shipping—special offer inside  \nBody: Your personalized picks and loyalty points are waiting. Try our new minimum‑spend offer: spend $60 or more and enjoy free shipping. Bundle deals are also available to help you grow your basket size.\n\n**Occasional Shoppers**\n\nSubject: We miss you—here’s a chance to win back your favorite styles  \nBody: We’ve prepared targeted offers that trigger an extra purchase, plus win‑back reminders before peak seasons. Your next order could bring back the style you love—just a few clicks away.",
+   "figures": 2,
+   "verified": 2,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 4,
+   "seconds": 15.16,
+   "text": "**Rising Regulars**  \nSubject: Welcome to a new level of style – just for you!  \nBody: We’re excited to bring you exclusive milestone rewards and a smooth subscription onboarding experience. Your next small, time‑limited welcome offer will help you unlock even more savings on your favorite pieces.\n\n**High‑Value Loyalists**  \nSubject: VIP perks await – early access & free express shipping  \nBody: As a valued member of our VIP tier, you’ll enjoy early access to new collections and free express shipping on every order. We’re shifting from blanket discounts to non‑price perks that match your high‑value shopping habits.\n\n**Loyal Bargain Shoppers**  \nSubject: Unlock a free shipping boost when you spend $60+  \nBody: Your personalized picks and loyalty points are ready to grow your basket size. Try our new spend‑threshold offer: spend $60 or more and receive free shipping, plus bundled savings to keep you coming back.\n\n**Occasional Shoppers**  \nSubject: A special reminder just for you – win‑back offers inside  \nBody: We’ve noticed you’ve been away for a while, so we’re sending targeted offers that trigger an extra purchase. Keep an eye out for win‑back reminders before peak seasons to enjoy fresh styles at a great price.",
+   "figures": 2,
+   "verified": 2,
+   "unverified": []
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "prompt": "grounded",
+   "task": "campaign_drafts",
+   "run": 5,
+   "seconds": 1.78,
+   "text": "**Rising Regulars**  \nSubject: Welcome to the next level of style – exclusive perks inside!  \nBody: We’re thrilled to have you on board. As a Rising Regular, you’ll enjoy a small, time‑limited welcome offer and milestone rewards that help you unlock loyalty benefits. Let’s keep the momentum going—your next style upgrade is just a click away.\n\n---\n\n**High‑Value Loyalists**  \nSubject: VIP access unlocked – enjoy early‑bird perks!  \nBody: Thank you for being a High‑Value Loyalist. Your VIP tier gives you early access to new arrivals and free express shipping on every order. Keep enjoying the perks that make shopping effortless and rewarding.\n\n---\n\n**Loyal Bargain Shoppers**  \nSubject: Your next basket is waiting – free shipping on $60+!  \nBody: As a Loyal Bargain Shopper, you’re invited to our new spend‑threshold offer: spend $60 or more and get free shipping. Combine this with personalized picks and bundle deals to grow your basket while saving on delivery.\n\n---\n\n**Occasional Shoppers**  \nSubject: We miss you – a special reminder just for you!  \nBody: We’d love to see you back. As an Occasional Shopper, you’ll receive targeted offers that trigger an extra purchase, plus win‑back reminders before peak seasons. Your next favorite piece is only a few clicks away.",
+   "figures": 2,
+   "verified": 2,
+   "unverified": []
+  }
+ ]
+}
