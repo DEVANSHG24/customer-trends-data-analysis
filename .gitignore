@@ -1,0 +1,7 @@
+# Python
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets: never commit API keys or passwords
+.env
+*.key
