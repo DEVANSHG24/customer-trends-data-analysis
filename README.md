@@ -33,8 +33,7 @@ An LLM writes the executive summary and campaign drafts, but Python computes eve
 | `Customer_Shopping_Behavior_Analysis.ipynb` | Main notebook: cleaning, EDA, segmentation, projection, A/B design, PostgreSQL load, GenAI |
 | `customer_behavior_sql_queries.sql` | 23 PostgreSQL queries: business questions, RFM and persona KPIs, A/B test support |
 | `customer_behavior_analysis.xlsx` | Formula-driven workbook: persona KPIs, scenarios, customer lookup, power calculator |
-| `customer_behavior_dashboard.pbix` | Power BI dashboard · build notes in `POWER_BI_GUIDE.md` |
-| `TABLEAU_GUIDE.md`, `tableau_locations.csv` | Location performance check (funnel plot) in Tableau |
+| `customer_behavior_dashboard.pbix` | Power BI dashboard |
 | `genai_layer.py`, `genai_outputs/` | LLM layer, fact-checker and saved evaluation results |
 | `ab_test_plan.md` | A/B test plan for the minimum-spend offer |
 | `Customer Shopping Behavior Analysis.pdf`, `.pptx` | Project report and presentation |
